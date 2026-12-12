@@ -1,0 +1,16 @@
+# Free Render web service built from the Dockerfile.
+# Run a single instance: the engine's state is one local file.
+services:
+  - type: web
+    name: alert-engine
+    runtime: docker
+    plan: free
+    healthCheckPath: /healthz
+    numInstances: 1
+    envVars:
+      - key: TD_API_KEY
+        sync: false # set it in the dashboard, never in the repository
+      - key: TD_CREDITS_PER_MIN
+        value: "610"
+      - key: DATA_DIR
+        value: /tmp/alert-engine
