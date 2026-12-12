@@ -1,0 +1,8 @@
+.env
+.env.*
+!.env.example
+.agente/
+bin/
+*.exe
+*.test
+*.out

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alert engine</title>
+<style>
+  :root { color-scheme: dark; font-family: ui-monospace, Menlo, Consolas, monospace; }
+  body { margin: 0; background: #0b0d10; color: #e6e6e6; }
+  main { max-width: 1100px; margin: 0 auto; padding: 24px; display: grid; gap: 16px; grid-template-columns: 1fr 1fr; }
+  section { background: #14171c; border: 1px solid #262b33; border-radius: 8px; padding: 16px; }
+  h2 { margin: 0 0 12px; font-size: 14px; color: #9aa4b2; }
+  .wide { grid-column: 1 / -1; }
+  .kpis { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  .kpi b { display: block; font-size: 22px; color: #fff; }
+  .kpi span { font-size: 11px; color: #9aa4b2; }
+  input, select, button { background: #0b0d10; color: #e6e6e6; border: 1px solid #333a44; border-radius: 4px; padding: 6px; font: inherit; }
+  button { cursor: pointer; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  td, th { text-align: left; padding: 4px 6px; border-bottom: 1px solid #222; }
+  #alerts tr:first-child { background: #1d3b2a; }
+</style>
+</head>
+<body>
+<main>
+  <section class="wide">
+    <h2>ENGINE</h2>
+    <div class="kpis">
+      <div class="kpi"><b id="tps">0</b><span>ticks/s (peak <i id="peak">0</i>)</span></div>
+      <div class="kpi"><b id="p99">0</b><span>p99 latency ms (p50 <i id="p50">0</i>)</span></div>
+      <div class="kpi"><b id="fired">0</b><span>alerts fired</span></div>
+      <div class="kpi"><b id="dedup">0</b><span>duplicates blocked</span></div>
+      <div class="kpi"><b id="queue">0</b><span>queue depth</span></div>
+    </div>
+  </section>
+  <section>
+    <h2>NEW RULE</h2>
+    <form id="f">
+      <input name="symbol" placeholder="AAPL" required size="10">
+      <select name="condition">
+        <option value="price_above">price_above</option>
+        <option value="price_below">price_below</option>
+        <option value="pct_move">pct_move</option>
+      </select>
+      <input name="threshold" type="number" step="any" placeholder="threshold" required size="8">
+      <input name="window_sec" type="number" placeholder="window s" size="6">
+      <label><input name="once" type="checkbox"> once</label>
+      <button>Add</button>
+    </form>
+    <table><thead><tr><th>symbol</th><th>cond</th><th>thr</th><th></th></tr></thead><tbody id="rules"></tbody></table>
+  </section>
+  <section>
+    <h2>LIVE ALERTS</h2>
+    <table><thead><tr><th>time</th><th>symbol</th><th>cond</th><th>price</th><th>lat ms</th></tr></thead><tbody id="alerts"></tbody></table>
+  </section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+async function loadRules() {
+  const rules = await (await fetch('/rules')).json();
+  $('rules').innerHTML = '';
+  for (const r of rules) {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td></td><td></td><td></td><td><button>x</button></td>`;
+    tr.children[0].textContent = r.symbol;
+    tr.children[1].textContent = r.condition + (r.window_sec ? ` ${r.window_sec}s` : '');
+    tr.children[2].textContent = r.threshold;
+    tr.querySelector('button').onclick = async () => { await fetch('/rules/' + r.id, { method: 'DELETE' }); loadRules(); };
+    $('rules').appendChild(tr);
+  }
+}
+$('f').onsubmit = async (e) => {
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  const body = { symbol: fd.get('symbol'), condition: fd.get('condition'), threshold: Number(fd.get('threshold')), once: fd.get('once') === 'on' };
+  if (fd.get('window_sec')) body.window_sec = Number(fd.get('window_sec'));
+  const res = await fetch('/rules', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  if (!res.ok) alert((await res.json()).error); else { e.target.reset(); loadRules(); }
+};
+new EventSource('/events').addEventListener('alert', (ev) => {
+  const a = JSON.parse(ev.data);
+  const tr = document.createElement('tr');
+  for (const v of [new Date(a.fired_at).toLocaleTimeString(), a.symbol, a.condition, a.price.toFixed(4), a.latency_ms.toFixed(2)]) {
+    const td = document.createElement('td'); td.textContent = v; tr.appendChild(td);
+  }
+  $('alerts').prepend(tr);
+  while ($('alerts').children.length > 50) $('alerts').lastChild.remove();
+  loadRules();
+});
+setInterval(async () => {
+  const m = await (await fetch('/metrics')).json();
+  $('tps').textContent = m.ticks_per_sec; $('peak').textContent = m.ticks_per_sec_pk;
+  $('p99').textContent = m.latency_ms.p99.toFixed(2); $('p50').textContent = m.latency_ms.p50.toFixed(2);
+  $('fired').textContent = m.alerts_fired; $('dedup').textContent = m.alerts_deduped; $('queue').textContent = m.queue_depth;
+}, 1000);
+loadRules();
+</script>
+</body>
+</html>
