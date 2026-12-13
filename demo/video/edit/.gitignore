@@ -1,0 +1,9 @@
+node_modules/
+out/
+public/*.mp4
+public/*.wav
+analysis/
+*.log
+stills.mjs.log
+render.log
+npm.log

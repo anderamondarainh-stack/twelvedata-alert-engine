@@ -1,0 +1,86 @@
+{
+ "_doc": "Single source of truth for the edit (seconds, edit time). edit = base + off for the recorded take (base = demo/video/twelvedata-demo.mp4). Read by src/Edit.tsx (video) and build/mix_edit.py + build/music.py (audio).",
+ "fps": 30,
+ "off": 1.5,
+ "videoIn": 6.6,
+ "closeAt": 85.2,
+ "total": 92.0,
+ "bpm": 96,
+ "fired": 39.52,
+ "firedOut": 45.4,
+ "breakIn": 46.3,
+ "breakOut": 50.35,
+ "breakWords": [
+  [
+   46.55,
+   "Now the part"
+  ],
+  [
+   47.12,
+   "that matters."
+  ],
+  [
+   48.32,
+   "What happens"
+  ],
+  [
+   48.82,
+   "when things"
+  ],
+  [
+   49.25,
+   "break?"
+  ]
+ ],
+ "killsIn": 50.4,
+ "killsOut": 64.0,
+ "kills": [
+  51.5,
+  51.9,
+  52.75,
+  53.8,
+  55.25,
+  57.1,
+  59.2,
+  61.7
+ ],
+ "verdictIn": 69.9,
+ "verdictOut": 78.0,
+ "expected": 21066,
+ "countA": 70.3,
+ "countB": 72.0,
+ "zeros": [
+  73.55,
+  74.75,
+  76.2
+ ],
+ "chapters": [
+  [
+   18.5,
+   "01",
+   "Live market"
+  ],
+  [
+   29.35,
+   "02",
+   "Write a rule"
+  ],
+  [
+   64.5,
+   "05",
+   "The oracle"
+  ]
+ ],
+ "repo": "github.com/anderamondarainh-stack/twelvedata-alert-engine",
+ "team": "Ander Amondarain",
+ "firedLines": [
+  [
+   41.0,
+   "Fires on the change,"
+  ],
+  [
+   42.65,
+   "not on the state."
+  ]
+ ]
+}

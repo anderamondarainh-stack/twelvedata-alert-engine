@@ -1,0 +1,9 @@
+frames/
+chk-*.png
+sheet*.png
+*.log
+whisper.err
+audio/
+vo/
+vo_el/
+transcript-edit.txt
