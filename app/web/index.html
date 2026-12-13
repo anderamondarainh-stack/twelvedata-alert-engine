@@ -988,6 +988,13 @@ async function runChaos(ev) {
   if (kills !== '') cfg.kills = Number(kills);
   btn.disabled = true; msg.dataset.from = 'run'; setMsg(msg, 'Starting…', 'note');
   var r = await api('POST', '/lab/runs', cfg);
+  // Another run (the demo keeps one going on a loop) holds the lab: wait for it
+  // to end and start ours then, instead of refusing the click.
+  for (var waited = 0; !r.ok && r.status === 409 && waited < 120000; waited += 500) {
+    setMsg(msg, 'Another run is in progress; yours starts as soon as it ends…', 'note');
+    await new Promise(function (ok) { setTimeout(ok, 500); });
+    r = await api('POST', '/lab/runs', cfg);
+  }
   btn.disabled = false;
   setTimeout(function () { delete msg.dataset.from; }, 8000);
   if (!r.ok) { setMsg(msg, r.error, 'err'); return; }
