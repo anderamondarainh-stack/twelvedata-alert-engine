@@ -70,7 +70,7 @@ Si da tiempo, abre el desplegable **JSON request body**:
 
 ### 1:30-2:45 · Chaos Lab (lo que hay que recordar)
 
-Baja a **Chaos Lab**. Deja `Seed 7`, `Kills 4` y pulsa **Run chaos**. Tarda unos 5 s.
+Baja a **Chaos Lab**. Deja `Seed 7`, `Kills 4` y pulsa **Run chaos**. Tarda 1-3 s. El demo tiene el lab corriendo en bucle, así que puede que ya veas un veredicto al abrir la página; si pulsas mientras otra pasada está en curso, el botón dice *Another run is in progress; yours starts as soon as it ends…* y lanza la tuya al acabar (2-3 s). Sabrás que es la tuya porque abajo pone `seed 7`.
 
 > "The chaos lab replays a seeded market into a real engine while we kill it, tear its journal mid-write, retry, reorder and send requests concurrently, and add and delete rules mid-run."
 >
@@ -113,7 +113,7 @@ Tarda unos 10 s (6 kills) y termina en `verdict clean` con `lost=0  duplicated=0
 | La red o la API de Twelve Data | Nada que hacer: el modo offline no usa red. Si arrancaste en LIVE y algo va raro, `Ctrl+C` y `go run . demo --offline` (estado limpio en 3 s) |
 | `go run` (no compila, falta un módulo, sin red para descargar dependencias) | Usa el binario compilado la víspera: `bin\alert-engine.exe demo --offline` |
 | El puerto 8080 | `--addr :8081` |
-| El navegador o la pantalla compartida | Comparte el vídeo [`demo/capturas/demo-offline.webm`](demo/capturas/demo-offline.webm) (recorrido grabado de la UI) o las capturas `demo/capturas/0*.png` en orden |
+| El navegador o la pantalla compartida | Comparte el vídeo [`demo/capturas/demo-offline.webm`](demo/capturas/demo-offline.webm) (recorrido grabado de la UI) o las capturas `demo/capturas/0*.png` en orden (01 dashboard, 02-03 regla en vivo, 04 JSON, 05-07 chaos lab, 08 página completa) |
 | La terminal en el paso 2:45 | Enseña la salida grabada en [`demo/capturas/chaos-terminal.txt`](demo/capturas/chaos-terminal.txt) |
 | Todo el portátil | El vídeo y las capturas están en el repo público de GitHub, carpeta `demo/capturas/`; se pueden abrir desde otro ordenador |
 
