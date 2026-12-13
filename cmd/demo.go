@@ -2,6 +2,7 @@ package cmd
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"log/slog"
 	"math"
@@ -144,9 +145,14 @@ func demoLab(ctx context.Context, runner *lab.Runner) {
 				"alerts", rep.Got, "lost", rep.Lost, "duplicated", rep.Duplicated, "extra", rep.Extra,
 				"kills", rep.Kills, "ack_p99_ms", fmt.Sprintf("%.2f", rep.AckP99Ms))
 		}
+		// Someone pressed Run chaos: leave their result on screen for a while.
+		pause := 6 * time.Second
+		if errors.Is(err, lab.ErrBusy) {
+			pause = 45 * time.Second
+		}
 		select {
 		case <-ctx.Done():
-		case <-time.After(6 * time.Second):
+		case <-time.After(pause):
 		}
 	}
 }

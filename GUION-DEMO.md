@@ -70,7 +70,7 @@ Si da tiempo, abre el desplegable **JSON request body**:
 
 ### 1:30-2:45 · Chaos Lab (lo que hay que recordar)
 
-Baja a **Chaos Lab**. Deja `Seed 7`, `Kills 4` y pulsa **Run chaos**. Tarda 1-3 s. El demo tiene el lab corriendo en bucle, así que puede que ya veas un veredicto al abrir la página; si pulsas mientras otra pasada está en curso, el botón dice *Another run is in progress; yours starts as soon as it ends…* y lanza la tuya al acabar (2-3 s). Sabrás que es la tuya porque abajo pone `seed 7`.
+Baja a **Chaos Lab**. Deja `Seed 7`, `Kills 8`, `Ticks 240000` y pulsa **Run chaos**. Tarda unos 11 s: cada kill hace un destello rojo y aparece como `KILL n` en el registro bajo la barra de progreso. El demo tiene el lab corriendo en bucle, así que puede que ya veas un veredicto al abrir la página; si pulsas mientras otra pasada está en curso, el botón dice *Another run is in progress; yours starts as soon as it ends…* y lanza la tuya al acabar (2-3 s). Sabrás que es la tuya porque abajo pone `seed 7`.
 
 > "The chaos lab replays a seeded market into a real engine while we kill it, tear its journal mid-write, retry, reorder and send requests concurrently, and add and delete rules mid-run."
 >
@@ -78,7 +78,7 @@ Baja a **Chaos Lab**. Deja `Seed 7`, `Kills 4` y pulsa **Run chaos**. Tarda 1-3 
 
 Cuando termine, señala los tres contadores a **0** y la igualdad *expected = stored*:
 
-> "Lost zero, duplicated zero, extra zero. Thousands of alerts expected by the oracle, the same number stored by the engine, after four kills."
+> "Lost zero, duplicated zero, extra zero. Over twenty thousand alerts expected by the oracle, the same number stored by the engine, after eight kills."
 
 ### 2:45-3:30 · Lo mismo desde la terminal
 
@@ -121,6 +121,6 @@ Tarda unos 10 s (6 kills) y termina en `verdict clean` con `lost=0  duplicated=0
 
 1. **La víspera, compila y llena la caché de módulos:** `go build -o bin/alert-engine.exe .` y `go test ./...` en verde. Así el día de la demo no hace falta red para compilar.
 2. **Decide el modo:** si vas a usar LIVE, arranca con `TD_API_KEY` y confirma que el log dice `demo mode: LIVE` y que una regla sobre `BTC/USD` dispara. Si no lo ves claro, offline (`--offline`).
-3. **30 min antes, ensayo en seco:** `go run . demo`, abre <http://localhost:8080/>, crea la regla de 50 000, lanza un **Run chaos** con seed 7 y comprueba que acaba en 0 / 0 / 0. Para con `Ctrl+C` y vuelve a arrancar para empezar en limpio (el modo demo guarda el estado en una carpeta temporal que se borra al salir).
+3. **30 min antes, ensayo en seco:** `go run . demo`, abre <http://localhost:8080/>, crea la regla de 50 000, lanza un **Run chaos** con seed 7 (8 kills, 240 000 ticks) y comprueba que acaba en 0 / 0 / 0. Para con `Ctrl+C` y vuelve a arrancar para empezar en limpio (el modo demo guarda el estado en una carpeta temporal que se borra al salir).
 4. **Pantalla:** cierra pestañas, correos y notificaciones; navegador al 90 %; terminal con letra grande y en la raíz del repo; que no haya ninguna key ni `.env` a la vista.
 5. **Plan B a mano:** el vídeo `demo/capturas/demo-offline.webm` y `chaos-terminal.txt` abiertos en una pestaña o carpeta, y el enlace al repo copiado.
