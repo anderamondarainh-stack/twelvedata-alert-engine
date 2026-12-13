@@ -82,7 +82,9 @@ for i, (p, a, b, st, tempo) in enumerate(segs):
     d = round(st * 1000)
     tp = f",atempo={tempo:.4f}" if tempo > 1.0001 else ""
     f.append(f"[{i + 3}:a]aresample=48000,aformat=channel_layouts=stereo,atrim={a:.3f}:{b:.3f},asetpts=PTS-STARTPTS{tp},"
-             f"afade=t=in:d=0.015,afade=t=out:st={max(0, ln - 0.04):.3f}:d=0.04,adelay={d}|{d}[v{i}]")
+             f"afade=t=in:d=0.015,afade=t=out:st={max(0, ln - 0.04):.3f}:d=0.04,adelay={d}|{d},asetpts=N/SR/TB[v{i}]")
+    # ^ adelay can emit its padding without PTS (seen after a mid-file atrim/atempo); amix then
+    #   drops the delay and the whole voice bus slides early. Restamping by sample count fixes it.
     labels.append(f"[v{i}]")
 # voice bus: presence EQ + gentle compression, then split (one for the mix, one as the duck key)
 f.append("".join(labels) + f"amix=inputs={len(labels)}:normalize=0,apad,atrim=0:{END:.3f},"
