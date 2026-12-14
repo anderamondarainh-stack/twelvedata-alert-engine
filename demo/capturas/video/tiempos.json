@@ -1,0 +1,58 @@
+{
+  "total_seconds": 64.4,
+  "shots": [
+    {
+      "shot": 1,
+      "name": "hook",
+      "seconds": 9.1
+    },
+    {
+      "shot": 2,
+      "name": "engine running",
+      "seconds": 9.1
+    },
+    {
+      "shot": 3,
+      "name": "create rule",
+      "seconds": 7.2
+    },
+    {
+      "shot": 4,
+      "name": "rule fires",
+      "seconds": 4.1
+    },
+    {
+      "shot": 5,
+      "name": "chaos run (incl. 4.5 s waiting for the lab)",
+      "seconds": 16.9
+    },
+    {
+      "shot": 6,
+      "name": "verdict",
+      "seconds": 10.1
+    },
+    {
+      "shot": 7,
+      "name": "close",
+      "seconds": 8.1
+    }
+  ],
+  "chaos": {
+    "config": {
+      "seed": 7,
+      "ticks": 240000,
+      "symbols": 6,
+      "rules": 60,
+      "kills": 8
+    },
+    "kills": 8,
+    "torn_writes": 4,
+    "alerts_expected": 21066,
+    "alerts_got": 21066,
+    "lost": 0,
+    "duplicated": 0,
+    "extra": 0,
+    "elapsed_ms": 12261,
+    "verdict": "clean"
+  }
+}

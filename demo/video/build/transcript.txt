@@ -1,0 +1,27 @@
+   5.0-   8.5 This is an alert engine for 12 data, written in Go.
+   8.5-  13.9 Traders write rules, the engine watches the market, and every alert is stored exactly once,
+  13.9-  16.3 even if the process is killed mid-write.
+  17.0-  21.7 For rules are running on a simulated market, through the same path live ticks take.
+  21.7-  23.9 Alerts land here, on the right.
+  27.9-  28.9 Let's add one.
+  28.9-  30.5 Price crosses a level.
+  31.5-  32.6 Bitcoin.
+  33.3-  34.5 50,000.
+  35.3-  36.3 Create.
+  36.3-  37.7 It's lived straight away.
+  38.3-  39.4 And it's firing.
+  39.4-  44.0 It fires on the change, not on the state, so it never repeats itself.
+  44.9-  46.7 Now the part that matters.
+  46.7-  48.1 What happens when things break?
+  48.9-  54.9 I replay a quarter of a million ticks into a real engine, and the lab kills it eight times.
+  54.9-  58.9 It tears the journal mid-write, retries, and reorders requests.
+  59.5-  61.3 Every red flash is a kill.
+  62.9-  66.6 An independent Oracle, sharing no code with the engine,
+  66.6-  68.7 says which alerts must exist.
+  68.7-  72.0 Over 20,000 expected, the same number stored.
+  72.0-  73.2 Lost zero.
+  73.2-  74.6 Duplicated zero.
+  74.6-  75.5 Extra zero.
+  76.5-  81.9 The same lab runs from the terminal and in Go test, and it fails on a single violation.
+  81.9-  84.1 Code and readme are on GitHub.
+  84.1-  85.0 Thanks.

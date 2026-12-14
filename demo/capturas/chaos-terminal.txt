@@ -1,0 +1,21 @@
+$ go run . chaos --seed 3
+time=2026-12-13T13:16:11.411-05:00 level=INFO msg="engine restored" rules=0 alerts=0 eval_batches=0 journal_records=0 took=13ms
+time=2026-12-13T13:16:12.380-05:00 level=INFO msg="engine restored" rules=128 alerts=1693 eval_batches=171 journal_records=1992 took=223ms
+time=2026-12-13T13:16:13.481-05:00 level=INFO msg="engine restored" rules=132 alerts=3349 eval_batches=343 journal_records=3824 took=364ms
+time=2026-12-13T13:16:14.441-05:00 level=WARN msg="journal: dropping torn last line" line=5648
+time=2026-12-13T13:16:14.917-05:00 level=INFO msg="engine restored" rules=129 alerts=4964 eval_batches=542 journal_records=5635 took=552ms
+time=2026-12-13T13:16:16.104-05:00 level=WARN msg="journal: dropping torn last line" line=7771
+time=2026-12-13T13:16:16.824-05:00 level=INFO msg="engine restored" rules=131 alerts=6897 eval_batches=732 journal_records=7760 took=826ms
+time=2026-12-13T13:16:19.013-05:00 level=INFO msg="engine restored" rules=132 alerts=9031 eval_batches=918 journal_records=10081 took=991ms
+time=2026-12-13T13:16:20.020-05:00 level=WARN msg="journal: dropping torn last line" line=11935
+time=2026-12-13T13:16:21.057-05:00 level=INFO msg="engine restored" rules=135 alerts=10707 eval_batches=1084 journal_records=11926 took=1.166s
+chaos run  seed=3
+  market     120000 ticks, 8 symbols, 789 batches, 11327 ticks/s
+  rules      142 alive at the end, 49 added and 27 deleted mid-run
+  chaos      6 kills (3 with a torn journal write), 39 retried batches,
+             36 out-of-order batches, 712 concurrent requests
+  audit      12541 alerts expected by the oracle, 12541 stored by the engine
+             lost=0  duplicated=0  extra=0  bad_rejections=0
+  latency    ack p50 1.54 ms, p99 10.24 ms (request in -> all ticks evaluated, alerts durable)
+  verdict    clean  (10594 ms)
+exit code: 0

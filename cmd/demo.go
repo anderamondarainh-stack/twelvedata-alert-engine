@@ -2,26 +2,36 @@ package cmd
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"log/slog"
 	"math"
 	"math/rand"
+	"net/http"
 	"os"
 	"time"
 
+	"github.com/coder/websocket"
 	"github.com/spf13/cobra"
 
 	"tdalert/app"
 	"tdalert/app/lab"
 	"tdalert/app/market"
+	"tdalert/app/twelvedata"
 )
 
 func init() {
 	var f serveFlags
+	var offline bool
 	c := &cobra.Command{
 		Use:   "demo",
 		Short: "One command, no API key: the engine, a simulated market for user \"demo\" and the chaos lab on a loop",
+		Long: "Runs the engine with a simulated market for user \"demo\" and the chaos lab on a loop.\n" +
+			"If TD_API_KEY is set and the API accepts it, the live stream and daily rules are on too.\n" +
+			"If the key is missing, refused or the API is unreachable, the demo runs offline.\n" +
+			"--offline (or DEMO_OFFLINE=1) skips the API entirely.",
 		RunE: func(cmd *cobra.Command, _ []string) error {
+			demoMode(offline)
 			if !cmd.Flags().Changed("data") {
 				dir, err := os.MkdirTemp("", "alert-demo-*")
 				if err != nil {
@@ -37,7 +47,49 @@ func init() {
 		},
 	}
 	f.register(c)
+	c.Flags().BoolVar(&offline, "offline", env("DEMO_OFFLINE", "") == "1", "never call Twelve Data, even with TD_API_KEY set (env DEMO_OFFLINE=1)")
 	root.AddCommand(c)
+}
+
+// demoMode decides once, before the engine starts, whether the demo talks to
+// Twelve Data. A key that is refused or an API that does not answer within a
+// few seconds would otherwise fill the log with reconnects during a live demo,
+// so in both cases the key is dropped and the demo runs offline.
+func demoMode(offline bool) {
+	key := os.Getenv("TD_API_KEY")
+	switch {
+	case offline:
+		os.Unsetenv("TD_API_KEY")
+		slog.Info("demo mode: OFFLINE (forced): simulated market + chaos lab, no calls to Twelve Data")
+	case key == "":
+		slog.Info("demo mode: OFFLINE (TD_API_KEY not set): simulated market + chaos lab, no calls to Twelve Data")
+	default:
+		ctx, cancel := context.WithTimeout(context.Background(), 8*time.Second)
+		defer cancel()
+		if err := probeTwelveData(ctx, key); err != nil {
+			os.Unsetenv("TD_API_KEY")
+			slog.Warn("demo mode: OFFLINE (Twelve Data key refused or API unreachable): simulated market + chaos lab", "err", err)
+			return
+		}
+		slog.Info("demo mode: LIVE (Twelve Data key accepted): live stream + daily rules, plus the simulated market and chaos lab")
+	}
+}
+
+// probeTwelveData checks that both the REST API and the price WebSocket accept
+// the key. The public "demo" key, for one, passes REST and is refused by the
+// WebSocket. The key travels in headers only, never in a URL or a log line.
+func probeTwelveData(ctx context.Context, key string) error {
+	if _, err := twelvedata.NewClient(key, "", 10).Get(ctx, "api_usage", nil); err != nil {
+		return fmt.Errorf("REST: %w", err)
+	}
+	conn, _, err := websocket.Dial(ctx, "wss://ws.twelvedata.com/v1/quotes/price", &websocket.DialOptions{
+		HTTPHeader: http.Header{"X-TD-APIKEY": {key}},
+	})
+	if err != nil {
+		return fmt.Errorf("WebSocket: %w", err)
+	}
+	conn.Close(websocket.StatusNormalClosure, "probe")
+	return nil
 }
 
 var demoSymbols = map[string]float64{"EVAL:BTC/USD": 50_000, "EVAL:ETH/USD": 2_500, "EVAL:EUR/USD": 1.08}
@@ -93,9 +145,14 @@ func demoLab(ctx context.Context, runner *lab.Runner) {
 				"alerts", rep.Got, "lost", rep.Lost, "duplicated", rep.Duplicated, "extra", rep.Extra,
 				"kills", rep.Kills, "ack_p99_ms", fmt.Sprintf("%.2f", rep.AckP99Ms))
 		}
+		// Someone pressed Run chaos: leave their result on screen for a while.
+		pause := 6 * time.Second
+		if errors.Is(err, lab.ErrBusy) {
+			pause = 45 * time.Second
+		}
 		select {
 		case <-ctx.Done():
-		case <-time.After(6 * time.Second):
+		case <-time.After(pause):
 		}
 	}
 }

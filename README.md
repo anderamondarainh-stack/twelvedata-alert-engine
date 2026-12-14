@@ -38,6 +38,10 @@ go run . demo
 
 Open <http://localhost:8080/>. The demo starts the engine, feeds a simulated market to the user `demo` through the same path live ticks take, and keeps the chaos lab running so the audit is always on screen. Create a rule in the builder and watch it fire.
 
+The demo picks its mode on start and logs it on the first line. With `TD_API_KEY` set, it checks the key against the REST API and the price WebSocket (8 s at most); if both accept it, the live stream and daily rules are on too (`demo mode: LIVE`). Without a key, or if the key is refused or the API is unreachable, it runs offline on the simulated market (`demo mode: OFFLINE`). `go run . demo --offline` (or `DEMO_OFFLINE=1`) never calls the API. The key is only read from the environment and sent in headers; it is never logged.
+
+The script for a live demo, with a fallback plan and a checklist, is in [`GUION-DEMO.md`](GUION-DEMO.md) (Spanish, with the English lines to say). Screenshots, a recorded walkthrough and a recorded chaos run are in [`demo/capturas/`](demo/capturas/).
+
 Other run modes:
 
 ```sh

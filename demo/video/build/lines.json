@@ -1,0 +1,10 @@
+{
+ "s1": "This is an alert engine for Twelve Data, written in Go. Traders write rules, the engine watches the market, and every alert is stored exactly once. Even if the process is killed mid-write.",
+ "s2": "Four rules are running on a simulated market, through the same path live ticks take. Alerts land here, on the right.",
+ "s3": "Let's add one. Price crosses a level. Bitcoin. Fifty thousand. Create. It's live straight away.",
+ "s4": "And it's firing. It fires on the change, not on the state, so it never repeats itself.",
+ "s5": "Now the part that matters. What happens when things break?",
+ "s6": "I replay a quarter of a million ticks into a real engine, and the lab kills it eight times. It tears the journal mid-write, retries and reorders requests. Every red flash is a kill.",
+ "s7": "An independent oracle, sharing no code with the engine, says which alerts must exist. Over twenty thousand expected, the same number stored. Lost zero. Duplicated zero. Extra zero.",
+ "s8": "The same lab runs from the terminal and in go test, and it fails on a single violation. Code and README are on GitHub. Thanks!"
+}

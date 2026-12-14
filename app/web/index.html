@@ -28,7 +28,7 @@ a:hover{color:var(--acc)}
 /* controls */
 input,select,textarea{background:#000;color:var(--fg);border:1px solid var(--line2);border-radius:3px;padding:6px 8px;font-size:13px;min-height:32px}
 input:hover,select:hover,textarea:hover{border-color:#5a6066}
-input::placeholder,textarea::placeholder{color:#5f666c}
+input::placeholder,textarea::placeholder{color:#80878d}
 select{padding-right:4px}
 button{font:600 13px/1 var(--sans);color:var(--fg);background:#000;border:1px solid var(--line2);border-radius:3px;padding:0 12px;min-height:32px;cursor:pointer}
 button:hover{border-color:var(--fg)}
@@ -47,6 +47,7 @@ button.ghost:hover{color:var(--fg);border-color:var(--line2)}
 header.top{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding-top:14px;padding-bottom:14px}
 .brand{font:700 15px/1 var(--mono);color:var(--fg);letter-spacing:.02em}
 .brand i{display:inline-block;width:9px;height:9px;background:var(--acc);margin-right:10px;font-style:normal}
+.brand small{font:400 13px/1 var(--sans);color:var(--dim);letter-spacing:0;margin-left:10px}
 .userbox{display:flex;align-items:center;gap:8px;margin-left:auto}
 .userbox label{color:var(--dim);font-size:13px}
 .userbox input{width:15ch}
@@ -68,14 +69,14 @@ dl{margin:0}
 #lab{border-top:1px solid var(--line2);border-bottom:1px solid var(--line2);background:var(--panel)}
 .labgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:0 48px;padding-top:22px;padding-bottom:24px}
 .labhead{grid-column:1/-1;display:flex;align-items:baseline;gap:14px 18px;flex-wrap:wrap;margin-bottom:6px}
-.labhead h2{font:700 15px/1 var(--mono);color:var(--fg)}
+.labhead h2{font:700 19px/1 var(--mono);color:var(--fg)}
 .labhead p{color:var(--dim);font-size:13px;flex:1 1 420px;max-width:92ch}
 .verdict{font:700 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;border:1px solid var(--line2);color:var(--fg);border-radius:2px;white-space:nowrap}
 .verdict.clean{background:var(--acc);border-color:var(--acc);color:#000}
 .verdict.violations,.verdict.error{background:var(--red);border-color:var(--red);color:#000}
 .ctrs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 24px;align-self:end}
 .ctr{border-top:3px solid var(--line2);padding-top:6px;min-width:0}
-.ctr .num{display:block;font:800 clamp(84px,16.5vw,250px)/.86 var(--mono);letter-spacing:-.05em;color:#3d4246;font-variant-numeric:tabular-nums;margin-left:-.04em}
+.ctr .num{display:block;font:800 clamp(84px,16.5vw,250px)/.86 var(--mono);letter-spacing:-.05em;color:#767d83;font-variant-numeric:tabular-nums;margin-left:-.04em}
 .ctr .num.long{font-size:clamp(44px,7vw,110px);line-height:1.62}
 .ctr h3{font:700 14px/1 var(--mono);letter-spacing:.14em;color:var(--fg);margin-top:12px}
 .ctr .what{color:var(--dim);font-size:12px;margin-top:5px}
@@ -108,11 +109,24 @@ dl{margin:0}
 .run{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
 .run label{color:var(--dim);font-size:12px;display:flex;align-items:center;gap:6px}
 .run input{width:9ch}
+.run input#r-ticks{width:11ch}
+/* live chaos: each kill flashes the lab and lands in the event log */
+#lab{transition:box-shadow .9s ease-out}
+#lab.hit{box-shadow:inset 0 3px 0 var(--red),inset 0 -3px 0 var(--red);transition:none}
+.events{list-style:none;margin:0;padding:0;font:12.5px/1.75 var(--mono);color:var(--dim);min-height:calc(3 * 1.75em);font-variant-numeric:tabular-nums}
+.events li{display:flex;gap:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.events li:first-child{color:var(--fg)}
+.events .tag{flex:0 0 7ch;font-weight:700;color:var(--red)}
+.events .tag.ok{color:var(--acc)}
+.events li.new{animation:evin .35s ease-out}
+@keyframes evin{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.verdict.stamp{animation:stamp .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes stamp{from{transform:scale(1.6);opacity:0}to{transform:none;opacity:1}}
 .run .msg{flex:1 1 100%}
 
 /* working area */
 .work{display:grid;grid-template-columns:minmax(0,1fr) 410px;gap:0 40px;padding-top:26px;padding-bottom:30px;align-items:start}
-section > h2,.sech{font:700 15px/1 var(--mono);color:var(--fg);margin-bottom:14px;display:flex;align-items:baseline;gap:12px}
+section > h2,.sech{font:700 19px/1 var(--mono);color:var(--fg);margin-bottom:14px;display:flex;align-items:baseline;gap:12px}
 .sech .cnt{font-weight:400;color:var(--dim);font-size:13px}
 #rulesec{margin-top:34px}
 .tpl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
@@ -229,7 +243,7 @@ footer a{font-family:var(--mono)}
 <body>
 
 <header class="top wrap">
-  <div class="brand"><i></i>ALERT ENGINE</div>
+  <div class="brand"><i></i>ALERT ENGINE<small>exactly-once alerts on Twelve Data</small></div>
   <div class="link" id="link" role="status" aria-live="polite">connecting</div>
   <div class="userbox">
     <label for="user">User</label>
@@ -275,6 +289,7 @@ footer a{font-family:var(--mono)}
         <div class="prog" id="l-prog" role="progressbar" aria-label="Ticks replayed" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="l-bar"></i></div>
         <div class="progt"><span id="l-ticks">-- ticks</span><span id="l-cfg"></span></div>
       </div>
+      <ol class="events" id="l-events" aria-label="Chaos events, newest first"></ol>
       <dl class="tally">
         <h3>Chaos injected in this run</h3>
         <div><dt>Engine kills</dt><dd id="t-kills">--</dd></div>
@@ -288,7 +303,8 @@ footer a{font-family:var(--mono)}
       </dl>
       <form class="run" id="runform" autocomplete="off">
         <label>Seed <input id="r-seed" type="number" step="1" min="0" value="7"></label>
-        <label>Kills <input id="r-kills" type="number" step="1" min="0" value="4"></label>
+        <label>Kills <input id="r-kills" type="number" step="1" min="0" max="20" value="8"></label>
+        <label>Ticks <input id="r-ticks" type="number" step="1000" min="1000" max="400000" value="240000"></label>
         <button class="primary" type="submit" id="r-go">Run chaos</button>
         <div class="msg" id="r-msg" role="status"></div>
       </form>
@@ -398,6 +414,7 @@ function val(x) {
 }
 function plain(x) { return typeof x === 'number' && isFinite(x) ? String(x) : (x == null || x === '' ? '…' : String(x)); }
 function ms(x) { x = num(x); return x < 1 ? x.toFixed(3) : x < 10 ? x.toFixed(2) : x < 100 ? x.toFixed(1) : Math.round(x).toLocaleString('en-US'); }
+function us(x) { x = num(x) * 1000; return x < 10 ? x.toFixed(1) : Math.round(x).toLocaleString('en-US'); }
 function p2(n) { return (n < 10 ? '0' : '') + n; }
 function parseT(s) { var t = typeof s === 'string' ? Date.parse(s) : NaN; return isNaN(t) ? null : t; }
 function clock(s) {
@@ -426,6 +443,18 @@ function sleep(t) { return new Promise(function (r) { setTimeout(r, t); }); }
 function clone(x) { return JSON.parse(JSON.stringify(x)); }
 function isObj(x) { return x !== null && typeof x === 'object' && !Array.isArray(x); }
 function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+/* count towards a number instead of jumping, so a figure that moves can be read */
+function tween(el, to, fmt) {
+  var from = el._v == null ? to : el._v, t0 = performance.now();
+  el._v = to;
+  if (el._raf) cancelAnimationFrame(el._raf);
+  if (from === to || matchMedia('(prefers-reduced-motion: reduce)').matches) { el.textContent = fmt(to); return; }
+  (function step(now) {
+    var k = Math.min(1, (now - t0) / 450), e = 1 - Math.pow(1 - k, 3);
+    el.textContent = fmt(from + (to - from) * e);
+    if (k < 1) el._raf = requestAnimationFrame(step);
+  })(t0);
+}
 function flash(el, t) { el.classList.add('fresh'); setTimeout(function () { el.classList.remove('fresh'); }, t || 1400); }
 
 async function api(method, path, body) {
@@ -460,7 +489,8 @@ var S = {
   root: null,
   nameDirty: false,
   rawBody: null, jsonErr: null,
-  labRunning: false
+  labRunning: false,
+  labPrev: null, lastVerdict: ''
 };
 function upath() { return '/users/' + encodeURIComponent(S.user); }
 
@@ -919,10 +949,10 @@ async function pollStats() {
   if (!r.ok) { if (r.status === 0) setLink(false); return; }
   setLink(true);
   var d = r.data, lat = isObj(d.tick_latency_ms) ? d.tick_latency_ms : {}, st = isObj(d.stream) ? d.stream : {}, cr = isObj(d.credits) ? d.credits : {};
-  $('s-ticks').textContent = int(d.ticks);
-  two($('s-lat'), ms(lat.p50) + ' / ' + ms(lat.p99), ' ms');
+  tween($('s-ticks'), num(d.ticks), int);
+  two($('s-lat'), us(lat.p50) + ' / ' + us(lat.p99), ' µs');
   $('s-rules').textContent = int(d.rules);
-  $('s-alerts').textContent = int(d.alerts);
+  tween($('s-alerts'), num(d.alerts), int);
   var se = $('s-stream');
   if (!st.enabled) { se.textContent = 'no API key: simulated ticks only'; se.className = 'txt'; }
   else if (st.connected) { se.textContent = 'connected, ' + int(st.symbols) + (num(st.symbols) === 1 ? ' symbol' : ' symbols'); se.className = 'txt on'; }
@@ -948,12 +978,16 @@ function renderLab(d) {
   var v = $('l-verdict'), vt = verdict || 'no run yet';
   if (verdict === 'clean') vt = 'clean: 0 violations';
   if (v.textContent !== vt) v.textContent = vt;
-  v.className = 'verdict ' + verdict;
+  if (verdict === 'clean' && S.lastVerdict === 'running') {
+    v.className = 'verdict clean stamp'; setTimeout(function () { v.classList.remove('stamp'); }, 600);
+  } else if (!/stamp/.test(v.className)) v.className = 'verdict ' + verdict;
+  S.lastVerdict = verdict;
   counter('c-lost', d.lost, started, running);
   counter('c-duplicated', d.duplicated, started, running);
   counter('c-extra', d.extra, started, running);
-  $('l-exp').textContent = started ? int(d.alerts_expected) : '--';
-  $('l-got').textContent = started ? int(d.alerts_got) : '--';
+  if (started) { tween($('l-exp'), num(d.alerts_expected), int); tween($('l-got'), num(d.alerts_got), int); }
+  else { $('l-exp').textContent = '--'; $('l-got').textContent = '--'; }
+  labEvents(d, cfg, verdict, running);
   var eq = $('l-eq'), same = num(d.alerts_expected) === num(d.alerts_got);
   eq.textContent = same ? '=' : '≠'; eq.className = 'eq' + (same ? '' : ' ne');
   $('l-p99').textContent = started ? ms(d.ack_p99_ms) + ' ms' : '--';
@@ -977,17 +1011,53 @@ function renderLab(d) {
   else if ($('r-msg').dataset.from === 'run') { /* keep the last answer to Run chaos */ }
   else setMsg($('r-msg'), '', '');
 }
+/* Turn the deltas between two snapshots into events: a kill flashes the lab. */
+function labEvents(d, cfg, verdict, running) {
+  var key = int(cfg.seed) + '/' + int(cfg.ticks) + '/' + int(cfg.kills), p = S.labPrev, log = $('l-events');
+  if (!p || p.key !== key || num(d.ticks_sent) < p.sent) {
+    p = S.labPrev = { key: key, kills: 0, torn: 0, sent: 0, done: !running && !!d.done };
+    clear(log);
+    if (running) addEvent('START', 'seed ' + int(cfg.seed) + ': ' + int(cfg.ticks) + ' ticks, ' + int(cfg.kills) + ' kills planned', true);
+  }
+  var torn = num(d.torn_writes), kills = num(d.kills);
+  while (p.kills < kills) {
+    p.kills++;
+    var t = torn > p.torn; if (t) p.torn++;
+    addEvent('KILL ' + p.kills, 'kill -9' + (t ? ', journal torn mid-write' : '') + '. Restored, ' + int(d.lost) + ' lost so far', false);
+    var lab = $('lab'); lab.classList.add('hit'); setTimeout(function () { lab.classList.remove('hit'); }, 260);
+  }
+  p.sent = num(d.ticks_sent);
+  if (!p.done && !running && d.done) {
+    p.done = true;
+    var bad = num(d.lost) + num(d.duplicated) + num(d.extra);
+    addEvent(bad ? 'FAIL' : 'AUDIT', int(d.alerts_expected) + ' expected, ' + int(d.alerts_got) + ' stored, ' + (bad ? bad + ' violations' : '0 violations'), !bad);
+  }
+}
+function addEvent(tag, text, ok) {
+  var log = $('l-events'), li = h('li', { class: 'new' }, h('span', { class: 'tag' + (ok ? ' ok' : ''), text: tag }), h('span', { text: text }));
+  log.insertBefore(li, log.firstChild);
+  setTimeout(function () { li.classList.remove('new'); }, 400);
+  while (log.children.length > 3) log.lastChild.remove();
+}
 async function pollLab() {
   var r = await api('GET', '/lab');
   if (r.ok) renderLab(r.data);
 }
 async function runChaos(ev) {
   ev.preventDefault();
-  var msg = $('r-msg'), btn = $('r-go'), cfg = {}, seed = $('r-seed').value, kills = $('r-kills').value;
+  var msg = $('r-msg'), btn = $('r-go'), cfg = {}, seed = $('r-seed').value, kills = $('r-kills').value, ticks = $('r-ticks').value;
   if (seed !== '') cfg.seed = Number(seed);
   if (kills !== '') cfg.kills = Number(kills);
+  if (ticks !== '') cfg.ticks = Number(ticks);
   btn.disabled = true; msg.dataset.from = 'run'; setMsg(msg, 'Starting…', 'note');
   var r = await api('POST', '/lab/runs', cfg);
+  // Another run (the demo keeps one going on a loop) holds the lab: wait for it
+  // to end and start ours then, instead of refusing the click.
+  for (var waited = 0; !r.ok && r.status === 409 && waited < 120000; waited += 500) {
+    setMsg(msg, 'Another run is in progress; yours starts as soon as it ends…', 'note');
+    await new Promise(function (ok) { setTimeout(ok, 500); });
+    r = await api('POST', '/lab/runs', cfg);
+  }
   btn.disabled = false;
   setTimeout(function () { delete msg.dataset.from; }, 8000);
   if (!r.ok) { setMsg(msg, r.error, 'err'); return; }
@@ -1061,7 +1131,7 @@ function init() {
   renderChips(); renderBuilder(); refresh();
 
   loop(pollStats, function () { return 1000; });
-  loop(pollLab, function () { return S.labRunning ? 500 : 2000; });
+  loop(pollLab, function () { return S.labRunning ? 200 : 1000; });
   loop(pollAlerts, function () { return 1000; });
   loop(loadRules, function () { return 4000; });
 }
